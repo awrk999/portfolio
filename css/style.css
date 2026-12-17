@@ -45,21 +45,11 @@ text {
     background-position: center center;
     background-repeat: no-repeat;
     height: 100vh;
-}
-
-.back-wrap {
-    position: fixed; /* 画面全体に固定（スクロールに合わせて動かす場合は absolute） */
-    height: 100vh;
-    z-index: -1; /* コンテンツの背面に配置 */
-    
-    width: 100%;
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
     /* ふわっと表示させるアニメーション設定（2秒かけて表示） */
     opacity: 0;
     animation: fadeInBg 2s ease-out forwards;
 }
+
 .works-hero .bg-img {
     background-image: url("../img/works-hero.jpg");
 }
