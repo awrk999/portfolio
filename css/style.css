@@ -171,7 +171,7 @@ nav a:hover {
 ------------------------------- */
 
 footer p {
-    padding-bottom: 20px;
+    padding: 20px 0;
     text-align: center;
 }
 
