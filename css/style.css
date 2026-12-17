@@ -50,12 +50,6 @@ text {
     animation: fadeInBg 2s ease-out forwards;
 }
 
-.works-hero .bg-img {
-    background-image: url("../img/works-hero.jpg");
-}
-.contact-hero .bg-img {
-    background-image: url("../img/contact-hero.jpg");
-}
 
 /* アニメーションの動き定義 */
 @keyframes fadeInBg {
