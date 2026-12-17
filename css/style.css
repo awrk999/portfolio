@@ -38,7 +38,7 @@ h1 {
 /* backgroundイメージ 
 ------------------------------- */
 .back-wrap {
-    height: 100svh;
+    height: 100dvh;
     position: fixed; /* スクロールしても位置を固定する */
     width: 100%; /* fixedにより幅を失ったので指定 */
     z-index: -1;
@@ -47,7 +47,7 @@ h1 {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    height: 100svh;
+    height: 100dvh;
     /* ふわっと表示させるアニメーション設定（2秒かけて表示） */
     opacity: 0;
     animation: fadeInBg 2s ease-out forwards;
