@@ -10,6 +10,7 @@ body {
     font-family: "Manjari", sans-serif;
     font-weight: 400;
     font-style: normal;
+
     display: flex;
     flex-flow: column; /* 要素を縦に並べる */
     min-height: 100vh; /* bodyの高さを担保 */
@@ -32,9 +33,7 @@ h1 {
     font-size: 33px;
     font-weight: normal;
     text-align: center;
-    padding: 100px 0 50px 0;
-}
-text {
+    padding: 100px 0 30px 0;
 }
 /* backgroundイメージ 
 ------------------------------- */
@@ -178,12 +177,8 @@ footer p {
 
 /* トップページ
 ------------------------------- */
-main {
-    display: flex;
-    justify-content: center;
-}
-.top-text {
-    display: inline-block;
+.top-pc-main {
+    margin: 0 auto;
 }
 .top-text span {
     display: inline-block;
@@ -210,21 +205,29 @@ main {
 /* プロフィール
 ------------------------------- */
 .profile-content {
-    margin: 0 30px;
-    width: 500px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 30px;
 }
-h2 {
+.profile-wrap {
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    padding: 20px;
+}
+h1 span {
     font-size: 18px;
+    font-weight: normal;
+}
+.profile-wrap dt {
+    font-size: 16px;
     font-weight: normal;
     padding-bottom: 10px;
 }
-h3 {
-    font-size: 16px;
-    font-weight: normal;
-    padding: 15px 0 10px 0;
-}
-.profile-text p {
+.profile-wrap dd {
     font-size: 14px;
+    padding-bottom: 15px;
 }
 
 /* ワークス 
@@ -377,34 +380,47 @@ h3 {
             transform: translate(50px, -50%) rotate(45deg);
             border-color: #808080;
         }
-        .pc-header {
-            padding-left: 100px;
-        }
+
         .logo {
             display: block;
             margin: 0;
             padding: 100px 0 80px 0;
         }
+        .pc-wrap {
+            display: flex;
+            flex: 1;
+        }
+        .pc-header {
+            flex: 2 1 0;
+            padding-left: 100px;
+        }
         .pc-main {
-            position: absolute;
-            top: 30px;
-            left: 500px;
-            width: 1000px;
+            flex: 8 1 0; /* 3:7の7側 */
         }
         .top-pc-main {
             position: relative;
             bottom: 220px;
-            text-align: center;
-            width: fit-content;
+            /* text-align: center;
+            width: fit-content; */
             margin: 0 auto;
         }
-        .pc-main .profile-text {
+        .profile-content {
+            margin: 0;
+        }
+
+        .profile-wrap {
             display: flex;
             justify-content: space-between;
-            width: 1000px;
+            gap: 30px;
+            width: 70vw;
+            max-width: 900px;
+        }
+        .p-text-1,.p-text-2 {
+            width: 500px;
         }
         h1 {
             text-align: left;
+            padding-top: 140px;
         }
         footer p {
             text-align: left;
