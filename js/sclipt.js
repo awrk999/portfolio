@@ -11,6 +11,8 @@ menu.addEventListener("click", () => {
 });
 // removeでクリックでメニューが消える
 
+
+
 const pageTopBtn = document.getElementById("page-top");
 
 window.addEventListener("scroll", () => {
@@ -22,4 +24,13 @@ window.addEventListener("scroll", () => {
         pageTopBtn.style.opacity = "0";
         pageTopBtn.style.visibility = "hidden";
     }
+});
+
+
+
+const btn = document.getElementById("show-btn");
+const box = document.getElementById("image-box");
+
+btn.addEventListener("click", () => {
+    box.style.display = box.style.display === "none" ? "block" : "none";
 });

@@ -26,92 +26,97 @@
 
     <body>
         <div class="works-hero">
-            <!-- SP -->
-            <div class="sp-container">
-                <header>
-                    <div class="sp-logo-s">
-                        <span>AKIKO AOYAMA</span><br />
-                        PORTFOLIO
-                    </div>
+            <div class="bg-img"></div>
+            <header class="pc-header">
+                <!-- SPロゴ -->
+                <div class="sp-logo-s">
+                    <span>AKIKO AOYAMA</span><br />
+                    PORTFOLIO
+                </div>
+                <!-- PCロゴ -->
+                <div class="logo pc-logo">
+                    <span>AKIKO AOYAMA</span><br />
+                    PORTFOLIO
+                </div>
+
+                <!-- SPナビ -->
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <nav class="sp-nav">
+                    <ul>
+                        <li class="nav-logo">
+                            <span>AKIKO AOYAMA</span><br />
+                            PORTFOLIO
+                        </li>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="profile.html">PROFILE</a></li>
+                        <li><a href="works.html">WORKS</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+
+                <!-- PCナビ -->
+                <nav class="pc-nav">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="profile.html">PROFILE</a></li>
+                        <li><a href="works.html">WORKS</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+                <div class="pc-main accordion">
                     <h1>WORKS</h1>
-                    <div class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
+                    <details>
+                        <summary>サイト制作１（制作課題）</summary>
+                        <div class="accordion-content">
+                            <p>作品名： カフェサイト（制作課題）</p>
+                            <p>制作期間： 2026.10.15～11.4（3週間）</p>
+                            <p>使用ツール： Visual Studio Code</p>
+                            <p>URL： https://XXXXX.com</p>
+                            <p>
+                                ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました<br />
+                                こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです<br />
+                                また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています<br />
+                                ロゴ等は、ChatGPTで作成しました
+                                <br />
+                                <button id="show-btn">イメージを見る</button>
 
-                    <nav class="sp-nav">
-                        <ul>
-                            <li class="nav-logo">
-                                <span>AKIKO AOYAMA</span><br />
-                                PORTFOLIO
-                            </li>
-                            <li><a href="index.html">HOME</a></li>
-                            <li><a href="profile.html">PROFILE</a></li>
-                            <li><a href="works.html">WORKS</a></li>
-                            <li><a href="contact.html">CONTACT</a></li>
-                        </ul>
-                    </nav>
-                </header>
-                <main>
-                    <div class="accordion">
-                        <details>
-                            <summary>サイト制作１（制作課題）</summary>
-                            <div class="accordion-content">
-                                <p>作品名： カフェサイト（制作課題）</p>
-                                <p>制作期間： 2026.10.15～11.4（3週間）</p>
-                                <p>使用ツール： Visual Studio Code</p>
-                                <p>URL： https://XXXXX.com</p>
-                                <p class="accordion-text">
-                                    ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました<br>
-                                    こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです<br>
-                                    また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています<br>
-                                    ロゴ等は、ChatGPTで作成しました
-                                </p>
-                            </div>
-                        </details>
-                        <details>
-                            <summary>サイト制作１（制作課題）</summary>
-                            <div class="accordion-content">
-                                <p>作品名： カフェサイト（制作課題）</p>
-                                <p>制作期間： 2026.10.15～11.4（3週間）</p>
-                                <p>使用ツール： Visual Studio Code</p>
-                                <p>URL： https://XXXXX.com</p>
-                                <p class="accordion-text">
-                                    ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました
-                                    こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです
-                                    また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています
-                                    ロゴ等は、ChatGPTで作成しました
-                                </p>
-                            </div>
-                        </details>
-                    </div>
-                </main>
-            </div>
-
-            <!-- PC -->
-            <div class="pc-container">
-                <header class="pc-header">
-                    <div class="pc-logo">
-                        <span>AKIKO AOYAMA</span><br />
-                        PORTFOLIO
-                    </div>
-
-                    <nav class="pc-nav">
-                        <ul>
-                            <li><a href="index.html">HOME</a></li>
-                            <li><a href="profile.html">PROFILE</a></li>
-                            <li><a href="works.html">WORKS</a></li>
-                            <li><a href="contact.html">CONTACT</a></li>
-                        </ul>
-                    </nav>
-                </header>
-                <main class="pc-main">
-                    <div class="works-text">
-                        <h1>WORKS</h1>
-                    </div>
-                </main>
-            </div>
+                                <span
+                                    id="image-box"
+                                    style="display: none; margin-top: 12px"
+                                >
+                                    <img
+                                        src="img/works1.png"
+                                        alt="イメージ画像"
+                                        width="400"
+                                    />
+                                </span>
+                            </p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>サイト制作１（制作課題）</summary>
+                        <div class="accordion-content">
+                            <p>作品名： カフェサイト（制作課題）</p>
+                            <p>制作期間： 2026.10.15～11.4（3週間）</p>
+                            <p>使用ツール： Visual Studio Code</p>
+                            <p>URL： https://XXXXX.com</p>
+                            <p class="accordion-text">
+                                ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました
+                                こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです
+                                また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています
+                                ロゴ等は、ChatGPTで作成しました
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </main>
 
             <footer>
                 <p><small>&copy 2026 AKIKO AOYAMA PORTFOLIO</small></p>
