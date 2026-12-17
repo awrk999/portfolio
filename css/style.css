@@ -1,0 +1,472 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* フォント */
+.manjari-thin {
+    font-family: "Manjari", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+}
+body {
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.manjari-bold {
+    font-family: "Manjari", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* ロゴ
+------------------------------- */
+.sp-logo {
+    width: fit-content;
+    margin: 0 auto;
+    font-size: 33px;
+    font-weight: normal;
+    padding: 100px 0;
+}
+.sp-logo span {
+    font-size: 21px;
+}
+.sp-logo-s {
+    position: absolute;
+    font-size: 20px;
+    font-weight: normal;
+    padding: 50px 0 0 10px;
+}
+.sp-logo-s span {
+    font-size: 13px;
+}
+
+/* ナビ
+------------------------------- */
+a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #000;
+}
+nav li {
+    list-style: none;
+}
+
+.hamburger {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    position: fixed;
+    top: 5px;
+    left: 10px;
+    z-index: 99999;
+}
+.hamburger span {
+    display: block;
+    background-color: #000;
+    width: 100%;
+    height: 2px;
+    border-radius: 8px;
+    transition: 1s;
+}
+.hamburger.active span:nth-child(1) {
+    translate: 0 10.5px;
+    rotate: 405deg;
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    translate: 0 -10.5px;
+    rotate: -405deg;
+}
+.sp-nav {
+    background: #fff;
+    height: 100vh;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    translate: -100% 0;
+    opacity: 0;
+    pointer-events: none; /* opacityを使ったらこれの指定を必ずする*/
+    transition: 1s;
+}
+.sp-nav.open {
+    translate: 0 0;
+    opacity: 1;
+    pointer-events: all; /* opacityを使ったらこれの指定を必ずする */
+}
+.sp-nav ul {
+    padding-top: 100px;
+}
+.sp-nav li {
+    padding-bottom: 50px;
+}
+.sp-nav .nav-logo {
+    font-size: 33px;
+    font-weight: normal;
+    padding-bottom: 80px;
+}
+.nav-logo span {
+    font-size: 21px;
+}
+
+/* 伸びる横線 */
+nav a {
+    position: relative;
+    display: inline-block;
+    padding-right: 12px; /* 文字と矢印の間の余白 */
+    transition: color 0.3s ease;
+}
+/* 矢印の「線」の部分（初期は幅0で非表示） */
+nav a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%; /* 文字の右端からスタート */
+    width: 0;
+    height: 1px;
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+/* 矢印の「先端（くの字）」の部分（初期は透明で非表示） */
+nav a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% - 8px); /* 斜め線の長さ分だけ左にずらして先端を合わせる */
+    width: 8px; /* 斜め線の長さ */
+    height: 1px;
+    background-color: #333;
+    opacity: 0;
+    /* 右端を軸にして、時計回りに35度傾ける（斜め上に跳ね上がる形） */
+    transform-origin: right center;
+    transform: translateY(0) rotate(35deg);
+    transition:
+        transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.2s ease,
+        background-color 0.3s ease;
+}
+/*  ホバー時の動き */
+nav a:hover {
+    color: #808080;
+}
+/* 線を0から28pxまで伸ばす */
+nav a:hover::before {
+    width: 50px;
+    background-color: #808080;
+}
+/* 先端を表示させつつ、線が伸びた分（28px）だけ右へ移動 */
+nav a:hover::after {
+    opacity: 1;
+    transform: translate(50px, -50%) rotate(45deg);
+    border-color: #808080;
+}
+
+/* フッター
+------------------------------- */
+footer {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+}
+footer p {
+    text-align: center;
+}
+
+/* トップページ
+------------------------------- */
+.top-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/top-hero.jpg");
+    background-size: cover;
+    background-position: 70% center;
+    z-index: -1; /* テキストの後ろに配置 */
+
+    /* ふわっと出すアニメーション設定 */
+    opacity: 0;
+    animation: fadeInBg 3s ease-out forwards;
+}
+/* 透明から不透明へ変化させる動き */
+@keyframes fadeInBg {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* メイン */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.top-text {
+    display: inline-block;
+}
+.top-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: charFadeIn 0.6s ease forwards;
+    animation-delay: calc(var(--i) * 0.08s);
+}
+@keyframes charFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* 動きを減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+    .top-text span {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+
+/* プロフィール
+------------------------------- */
+.profile-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/profile-hero.jpg");
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    z-index: -1; /* テキストの後ろに配置 */
+
+    /* ふわっと出すアニメーション設定 */
+    opacity: 0;
+    animation: fadeInBg 3s ease-out forwards;
+}
+/* 透明から不透明へ変化させる動き */
+@keyframes fadeInBg {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+h1 {
+    font-size: 33px;
+    font-weight: normal;
+    text-align: center;
+    padding: 100px 0 50px 0;
+}
+/* メイン */
+.profile-text {
+    margin: 0 30px;
+    width: 500px;
+}
+h2 {
+    font-size: 18px;
+    font-weight: normal;
+    padding-bottom: 10px;
+}
+h3 {
+    font-size: 16px;
+    font-weight: normal;
+    padding: 15px 0 10px 0;
+}
+.profile-text p {
+    font-size: 14px;
+}
+/* ワークス 
+------------------------------- */
+.works-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/works-hero.jpg");
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    z-index: -1; /* テキストの後ろに配置 */
+
+    /* ふわっと出すアニメーション設定 */
+    opacity: 0;
+    animation: fadeInBg 3s ease-out forwards;
+}
+/* 透明から不透明へ変化させる動き */
+@keyframes fadeInBg {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* メイン */
+.accordion {
+  width: 500px;
+  padding: 0 20px;
+}
+
+.accordion details {
+  overflow: hidden;
+}
+.accordion-text {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  padding: 20px;
+}
+.accordion summary {
+  list-style: none; /* デフォルトの三角を消す */
+  padding: 16px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Safari向けのデフォルト三角非表示 */
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 右側の「＋」アイコン */
+.accordion summary::after {
+  content: "＋";
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+/* 開いたときは「＋」を回転させて「×」風にする */
+.accordion details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+/* 中身のアニメーション */
+.accordion-content {
+  padding: 0 20px 16px;
+  color: #444;
+  line-height: 1.6;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* コンタクト 
+------------------------------- */
+.contact-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/contact-hero.jpg");
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    z-index: -1; /* テキストの後ろに配置 */
+
+    /* ふわっと出すアニメーション設定 */
+    opacity: 0;
+    animation: fadeInBg 3s ease-out forwards;
+}
+/* 透明から不透明へ変化させる動き */
+@keyframes fadeInBg {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* デスクトップ版
+------------------------------- */
+.pc-container {
+    display: none;
+}
+
+@media (min-width: 800px) {
+    .sp-nav {
+        width: 70%;
+    }
+    @media (min-width: 1200px) {
+        .sp-container {
+            display: none;
+        }
+
+        .pc-container {
+            display: block;
+            height: 100vh;
+        }
+        .pc-header {
+            padding-left: 100px;
+        }
+        .pc-logo {
+            font-size: 33px;
+            font-weight: normal;
+            padding: 100px 0 80px 0;
+        }
+        .pc-logo span {
+            font-size: 21px;
+        }
+        .top-pc-main {
+            position: relative;
+            bottom: 220px;
+            text-align: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        .pc-nav li {
+            padding-bottom: 50px;
+        }
+        .pc-main {
+            position: relative;
+            bottom: 500px;
+            left: 500px;
+            width: 500px;
+        }
+        h1 {
+            text-align: left;
+        }
+        footer p {
+            text-align: left;
+            padding-left: 100px;
+        }
+    }
+}
