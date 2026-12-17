@@ -88,6 +88,7 @@ text {
 }
 .sp-logo-s span {
     font-size: 13px;
+    padding-right: 13px;
 }
 
 /* ナビ
@@ -208,7 +209,7 @@ main {
 
 /* プロフィール
 ------------------------------- */
-.profile-text {
+.profile-content {
     margin: 0 30px;
     width: 500px;
 }
