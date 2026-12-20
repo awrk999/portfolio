@@ -355,6 +355,11 @@ h1 span {
 
 /* ワークス 
 ------------------------------- */
+section {
+    width: 100%; /* 親要素（モバイルの画面幅）いっぱいに広げる */
+    max-width: 1000px; /* PCなどで広がりすぎない上限を決める */
+    margin: 0 auto; /* 中央寄せ */
+}
 .works-box {
     position: relative;
     width: 300px;
@@ -404,10 +409,7 @@ h1 span {
     height: 300px;
 }
 
-.works-area {
-    width: 480px;
-    margin: 0 auto;
-}
+
 .works-area h2 {
     display: flex;
     align-items: center;
@@ -443,8 +445,7 @@ h1 span {
     padding: 30px 0;
 }
 .works-text {
-    margin: 0 auto;
-    padding: 20px;
+    padding: 0 30px;
 }
 .works-text p {
     padding-bottom: 20px;
@@ -464,7 +465,7 @@ h1 span {
     padding: 20px 30px;
     background-color: #fff;
     border-radius: 30px;
-    font-size: 21px;  
+    font-size: 21px;
 }
 
 /* デスクトップ版
@@ -474,14 +475,16 @@ h1 span {
     nav {
         width: 70%;
     }
-    .works-area {
-        width: 600px;
-        margin: 0 auto;
-    }
     .works-area h2::before,
     .works-area h2::after {
         width: 150px;
     }
+    .works-area img {
+        width: 720px;
+    }
+    .works-text {
+    padding: 0 90px;
+}
 }
 @media (min-width: 1000px) {
     .profile-content {
@@ -502,10 +505,6 @@ h1 span {
         width: 960px;
         margin: 0 auto;
         gap: 24px;
-    }
-    .works-area {
-        width: 900px;
-        margin: 0 auto;
     }
     .works-area h2::before,
     .works-area h2::after {
