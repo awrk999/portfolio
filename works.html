@@ -32,24 +32,16 @@
             ></div>
         </div>
 
-        <header class="pc-header">
-            <!-- SPロゴ -->
-            <div class="sp-logo-s">
+        <header>
+            <div class="logo-s">
                 <span>AKIKO AOYAMA</span><br />
                 PORTFOLIO
             </div>
-            <!-- PCロゴ -->
-            <div class="logo pc-logo">
-                <span>AKIKO AOYAMA</span><br />
-                PORTFOLIO
-            </div>
-
-            <!-- SPナビ -->
-            <div class="hamburger">
+            <button type="button" class="hamburger">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <nav class="sp-nav">
                 <ul>
                     <li class="nav-logo">
@@ -57,74 +49,71 @@
                         PORTFOLIO
                     </li>
                     <li><a href="index.html">HOME</a></li>
-                    <li><a href="profile.html">PROFILE</a></li>
-                    <li><a href="works.html">WORKS</a></li>
-                    <li><a href="contact.html">CONTACT</a></li>
-                </ul>
-            </nav>
-
-            <!-- PCナビ -->
-            <nav class="pc-nav">
-                <ul>
-                    <li><a href="index.html">HOME</a></li>
-                    <li><a href="profile.html">PROFILE</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
                     <li><a href="works.html">WORKS</a></li>
                     <li><a href="contact.html">CONTACT</a></li>
                 </ul>
             </nav>
         </header>
-
         <main>
-            <div class="pc-main accordion">
-                <h1>WORKS</h1>
-                <details>
-                    <summary>サイト制作１（制作課題）</summary>
-                    <div class="accordion-content">
-                        <p>作品名： カフェサイト（制作課題）</p>
-                        <p>制作期間： 2026.10.15～11.4（3週間）</p>
-                        <p>使用ツール： Visual Studio Code</p>
-                        <p>URL： https://XXXXX.com</p>
-                        <p>
-                            ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました<br />
-                            こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです<br />
-                            また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています<br />
-                            ロゴ等は、ChatGPTで作成しました
-                            <br />
-                            <button id="show-btn">イメージを見る</button>
+            <h1>
+                WORKS<br />
+                <span>制作したもの</span>
+            </h1>
+            <section class="works-container">
+                <div class="works-box">
+                    <img src="img/works1.png" alt="" />
+                    <a href="#works1">
+                        <div class="box-inner">
+                            <p>
+                                web design / coding<br />
+                                click
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="works-box">
+                    <p>coming soon…</p>
+                </div>
+                <div class="works-box">
+                    <p>coming soon…</p>
+                </div>
+            </section>
 
-                            <span
-                                id="image-box"
-                                style="display: none; margin-top: 12px"
-                            >
-                                <img
-                                    src="img/works1.png"
-                                    alt="イメージ画像"
-                                    width="400"
-                                />
-                            </span>
-                        </p>
-                    </div>
-                </details>
-                <details>
-                    <summary>サイト制作１（制作課題）</summary>
-                    <div class="accordion-content">
-                        <p>作品名： カフェサイト（制作課題）</p>
-                        <p>制作期間： 2026.10.15～11.4（3週間）</p>
-                        <p>使用ツール： Visual Studio Code</p>
-                        <p>URL： https://XXXXX.com</p>
-                        <p class="accordion-text">
-                            ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました
-                            こだわった点は、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしたところです
-                            また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています
-                            ロゴ等は、ChatGPTで作成しました
-                        </p>
-                    </div>
-                </details>
-            </div>
+            <section class="works-area">
+                <h2>web design / coding</h2>
+                <h3 id="works1">カフェサイト（制作課題）</h3>
+                <picture>
+                    <source
+                        media="(min-width: 1000px)"
+                        srcset="img/works1-pc.png"
+                    />
+                    <img src="img/works1.png" alt="説明文" />
+                </picture>
+                <div class="works-text">
+                    <p>作品名： Cafe & gallery Ao</p>
+                    <p>制作期間： 2026.10.15～11.4（3週間）</p>
+                    <p>使用ツール： Visual Studio Code</p>
+                    <p>
+                        ターゲット層は40代以降、定年された方などが落ち着いた空間でゆっくりできる場所、そして趣味などを発表できる場などをイメージして作りました<br>
+                        こだわった点として、店内の雰囲気を伝えるためにトップページで店内の様子をスライドで見ていただけるようにしました<br>
+                        また、その画像を見ていただくために、他はあえてシンプルに、簡潔に伝えたいことを載せています<br>
+                        ロゴ等は、ChatGPTで作成しました
+                    </p>
+                    <p>URL： https://XXXXX.com</p>
+                </div>
+            </section>
         </main>
 
         <footer>
             <p><small>&copy 2026 AKIKO AOYAMA PORTFOLIO</small></p>
+            <button
+                type="button"
+                class="pagetop"
+                aria-label="ページの先頭へ戻る"
+            >
+                ▲
+            </button>
         </footer>
     </body>
 </html>

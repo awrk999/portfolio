@@ -1,3 +1,28 @@
+//トップページふわっと１文字ずつ
+
+document.querySelectorAll(".top-text").forEach((el) => {
+    const text = el.dataset.text || "";
+    let index = 0;
+
+    text.split(" ").forEach((word) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "word";
+
+        [...word].forEach((ch) => {
+            const charSpan = document.createElement("span");
+            charSpan.className = "char";
+            charSpan.textContent = ch;
+            charSpan.style.animationDelay = `${index * 0.04}s`;
+            wordSpan.appendChild(charSpan);
+            index += 1;
+        });
+
+        el.appendChild(wordSpan);
+    });
+});
+
+//ハンバーガーメニュー
+
 const ham = document.querySelector(".hamburger");
 const menu = document.querySelector("nav");
 
@@ -12,25 +37,16 @@ menu.addEventListener("click", () => {
 // removeでクリックでメニューが消える
 
 
+const pagetop = document.querySelector('.pagetop');
 
-const pageTopBtn = document.getElementById("page-top");
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        // 300pxスクロールしたら表示
-        pageTopBtn.style.opacity = "1";
-        pageTopBtn.style.visibility = "visible";
-    } else {
-        pageTopBtn.style.opacity = "0";
-        pageTopBtn.style.visibility = "hidden";
-    }
+window.addEventListener('scroll', () => {
+  pagetop.classList.toggle('is-show', window.scrollY > 300);
 });
 
-
-
-const btn = document.getElementById("show-btn");
-const box = document.getElementById("image-box");
-
-btn.addEventListener("click", () => {
-    box.style.display = box.style.display === "none" ? "block" : "none";
+pagetop.addEventListener('click', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({
+    top: 0,
+    behavior: reduceMotion ? 'auto' : 'smooth',
+  });
 });
