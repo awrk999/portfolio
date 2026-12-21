@@ -353,6 +353,7 @@ h1 span {
 }
 .p-text img {
     width: 250px;
+    padding-top: 10px;
     padding-bottom: 30px;
 }
 /* ワークス 
@@ -487,6 +488,7 @@ section {
     }
     .p-text img {
         width: 300px;
+        padding-top: 0;
     }
     .works-area h2::before,
     .works-area h2::after {
@@ -515,7 +517,7 @@ section {
     .p-text img {
         width: 80%;
     }
-    
+
     .works-container {
         display: flex;
         justify-content: space-between;
