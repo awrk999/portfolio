@@ -296,7 +296,6 @@ h1 span {
     font-weight: normal;
 }
 
-
 .about-content h2 {
     font-size: 20px;
     font-weight: normal;
@@ -352,7 +351,10 @@ h1 span {
     display: inline-block;
     padding: 0 5px;
 }
-
+.p-text img {
+    width: 250px;
+    padding-bottom: 30px;
+}
 /* ワークス 
 ------------------------------- */
 section {
@@ -483,6 +485,9 @@ section {
     .about-text {
         padding: 0 90px;
     }
+    .p-text img {
+        width: 300px;
+    }
     .works-area h2::before,
     .works-area h2::after {
         width: 150px;
@@ -507,6 +512,10 @@ section {
     .p-text {
         width: 500px;
     }
+    .p-text img {
+        width: 80%;
+    }
+    
     .works-container {
         display: flex;
         justify-content: space-between;
