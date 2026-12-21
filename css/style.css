@@ -280,10 +280,10 @@ button {
     }
 }
 
-/* プロフィール
+/* アバウト
 ------------------------------- */
 
-/* プロフィール、ワークス、コンタクト共通 */
+/* アバウト、ワークス、コンタクト共通 */
 h1 {
     font-size: 33px;
     font-weight: normal;
@@ -296,36 +296,37 @@ h1 span {
     font-weight: normal;
 }
 
-.profile-content h2 {
+
+.about-content h2 {
     font-size: 20px;
     font-weight: normal;
     text-align: center;
     padding-bottom: 50px;
 }
-.profile-content h2 span {
+.about-content h2 span {
     font-size: 13px;
     font-weight: normal;
 }
-.profile-text {
+.about-text {
     width: 100%;
     margin: 0 auto;
     padding: 0 30px;
 }
-.profile-text h3 {
+.about-text h3 {
     font-size: 18px;
     font-weight: normal;
     margin-bottom: 20px;
     border-bottom: 1px solid;
 }
-.profile-text h3 span {
+.about-text h3 span {
     font-size: 13px;
     padding-left: 8px;
 }
-.profile-text h3 span::before,
-.profile-text h3 span::after {
+.about-text h3 span::before,
+.about-text h3 span::after {
     content: "－";
 }
-.profile-text p {
+.about-text p {
     font-size: 14px;
     padding: 0 5px 30px 5px;
     line-height: 1.5;
@@ -350,18 +351,6 @@ h1 span {
 .circle-text h3 {
     display: inline-block;
     padding: 0 5px;
-}
-.p-img img {
-    display: block;
-    max-width: 360px;
-    aspect-ratio: 1 / 1; /* 縦横を1:1にそろえる */
-    object-fit: cover; /* つぶさずにトリミング */
-    border-radius: 50%; /* 正円にする */
-
-    /* 横位置 縦位置 の順で指定（初期値は center center = 50% 50%） */
-    object-position: 20% 20%;
-    margin-left: 0;
-    margin-right: auto;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ;
 }
 
 /* ワークス 
@@ -491,7 +480,7 @@ section {
     nav {
         width: 70%;
     }
-    .profile-text {
+    .about-text {
         padding: 0 90px;
     }
     .works-area h2::before,
@@ -508,18 +497,15 @@ section {
     }
 }
 @media (min-width: 1000px) {
-    .profile-text {
+    .about-text {
         display: flex;
         justify-content: space-between;
         max-width: 1000px;
         gap: 50px;
+        padding: 0;
     }
     .p-text {
         width: 500px;
-    }
-    .p-img img {
-        width: 80%;
-        margin: 0 auto;
     }
     .works-container {
         display: flex;
