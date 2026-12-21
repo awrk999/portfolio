@@ -308,7 +308,6 @@ h1 span {
 }
 .profile-text {
     width: 100%;
-    max-width: 1000px; /* PCなどで広がりすぎない上限を決める */
     margin: 0 auto;
     padding: 0 30px;
 }
