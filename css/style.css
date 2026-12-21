@@ -31,6 +31,9 @@ main {
 }
 
 /* ページトップに戻るボタン */
+button {
+    color: #000;
+}
 .pagetop {
     position: fixed;
     right: 20px;
@@ -430,7 +433,7 @@ section {
 .works-area h2::before,
 .works-area h2::after {
     content: "";
-    width: 80px;
+    width: 60px;
     height: 1px;
     background-color: #777;
 }
