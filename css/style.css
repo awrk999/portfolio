@@ -332,7 +332,7 @@ h1 span {
     padding-bottom: 0px;
 }
 .circle {
-    width: 100%;
+    width: 360px;
     aspect-ratio: 1 / 1; /* 可変幅でも正円を保ちやすい */
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.5);
@@ -350,7 +350,7 @@ h1 span {
 }
 .p-img img {
     display: block;
-    width: 80%;
+    width: 360px;
     aspect-ratio: 1; /* 縦横を1:1にそろえる */
     object-fit: cover; /* つぶさずにトリミング */
     border-radius: 50%; /* 正円にする */
