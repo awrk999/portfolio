@@ -30,35 +30,6 @@ main {
     font-style: normal;
 }
 
-/* ページトップに戻るボタン */
-button {
-    color: #000;
-}
-.pagetop {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 99;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    background-color: rgba(255, 255, 255, 0.5);
-    border: 0;
-    border-radius: 50%;
-    padding: 12px 17px;
-}
-
-.pagetop.is-show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
 /* backgroundイメージ 
 ------------------------------- */
 .back-wrap {
@@ -244,6 +215,35 @@ nav a:hover::after {
 footer p {
     text-align: center;
     padding: 10px 0;
+}
+
+/* ページトップに戻るボタン */
+button {
+    color: #000;
+}
+.pagetop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 0;
+    border-radius: 50%;
+    padding: 12px 17px;
+}
+
+.pagetop.is-show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 /* トップページ
@@ -433,7 +433,7 @@ section {
 .works-area h2::before,
 .works-area h2::after {
     content: "";
-    width: 60px;
+    width: 48px;
     height: 1px;
     background-color: #777;
 }
@@ -456,11 +456,14 @@ section {
     padding: 30px 0;
 }
 .works-text {
+    max-width: 500px;
+    margin: 0 auto;
     padding: 0 30px;
 }
 .works-text p {
     padding-bottom: 20px;
 }
+
 /* コンタクト 
 ------------------------------- */
 .contact-area {
@@ -497,7 +500,9 @@ section {
         width: 720px;
     }
     .works-text {
-        padding: 0 90px;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0;
     }
 }
 @media (min-width: 1000px) {
@@ -524,5 +529,10 @@ section {
     }
     .works-area img {
         width: 900px;
+    }
+    .works-text {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0;
     }
 }
