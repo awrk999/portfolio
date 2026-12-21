@@ -332,7 +332,7 @@ h1 span {
     padding-bottom: 0px;
 }
 .circle {
-    width: 90%;
+    width: 100%;
     aspect-ratio: 1 / 1; /* 可変幅でも正円を保ちやすい */
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.5);
