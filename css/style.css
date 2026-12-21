@@ -374,6 +374,7 @@ section {
 }
 .works-box img {
     width: 100%;
+    height: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
 }
@@ -509,7 +510,6 @@ section {
         display: flex;
         justify-content: space-between;
         margin: 0 auto;
-        gap: 60px;
     }
     .works-area h2::before,
     .works-area h2::after {
