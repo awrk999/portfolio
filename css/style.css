@@ -328,25 +328,25 @@ h1 span {
     padding: 0 5px 30px 5px;
     line-height: 1.5;
 }
-.round-text p {
+.circle p {
     padding-bottom: 0px;
 }
-.round-text {
-    width: 100%;
+.circle {
+    width: 90%;
     aspect-ratio: 1 / 1; /* 可変幅でも正円を保ちやすい */
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.5);
-    display: grid;
-    place-items: center;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 10px;
 }
-.round-text p {
-    padding: 0;
+.circle-text {
+    text-align: center;
 }
-.round-text h3 {
-    border: 0;
-    margin-bottom: 0
+.circle-text h3 {
+    display: inline-block;
+    padding: 0 5px;
 }
 .p-img img {
     display: block;
