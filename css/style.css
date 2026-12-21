@@ -467,19 +467,24 @@ section {
 /* コンタクト 
 ------------------------------- */
 .contact-area {
+    max-width: 500px;
     margin: 0 auto;
     padding: 0 30px;
 }
 .mail-btn {
     display: flex;
     justify-content: center;
-    padding-top: 50px;
+    padding: 50px 0;
+    margin: 0 auto;
 }
 .mail-btn a {
     padding: 20px 30px;
     background-color: #fff;
     border-radius: 30px;
     font-size: 21px;
+}
+.contact-text {
+    padding-top: 50px;
 }
 
 /* デスクトップ版
