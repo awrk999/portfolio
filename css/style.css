@@ -30,8 +30,6 @@ main {
     font-style: normal;
 }
 
-
-
 /* ヘッダー
 ------------------------------- */
 
@@ -41,6 +39,7 @@ main {
     position: fixed; /* スクロールしても位置を固定する */
     width: 100%; /* fixedにより幅を失ったので指定 */
     z-index: -1;
+    transform: translateZ(0.01px);
 }
 .back-img {
     background-size: cover;
@@ -460,7 +459,7 @@ section {
 .works-text p::before {
     content: "▶";
     margin: 0 5px 0 0;
-    font-size: 15px; 
+    font-size: 15px;
     color: #333;
 }
 .works-text p:nth-child(4) {
