@@ -46,7 +46,7 @@ main {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    height: 100vh;
+    height: 100lvh;
     /* ふわっと表示させるアニメーション設定（2秒かけて表示） */
     opacity: 0;
     animation: fadeInBg 2s ease-out forwards;
