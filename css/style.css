@@ -455,6 +455,25 @@ section {
 .works-text p {
     padding-bottom: 20px;
 }
+.works-text p::before {
+    content: "▶";
+    margin: 0 5px 0 0;
+    font-size: 15px; 
+    color: #333;
+}
+.works-text p:nth-child(4) {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+}
+.works-text p:nth-child(4)::before {
+    content: none;
+}
+.works-text p:nth-child(5) a:hover {
+    color: #808080;
+}
 
 /* コンタクト 
 ------------------------------- */
