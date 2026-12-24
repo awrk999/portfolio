@@ -6,12 +6,7 @@
 html {
     scroll-behavior: smooth;
 }
-body {
-    font-family: "Manjari", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-
-    display: flex;
+body { display: flex;
     flex-flow: column; /* 要素を縦に並べる */
     min-height: 100vh; /* bodyの高さを担保 */
 }
@@ -22,6 +17,11 @@ main {
 .manjari-thin {
     font-family: "Manjari", sans-serif;
     font-weight: 100;
+    font-style: normal;
+}
+.manjari-regular {
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
     font-style: normal;
 }
 .manjari-bold {
@@ -75,12 +75,15 @@ main {
 .logo span {
     font-size: 21px;
 }
+
 .logo-s {
-    font-size: 20px;
-    font-weight: normal;
     padding: 8px 0px 0 70px;
 }
-.logo-s span {
+.logo-s a {
+    font-size: 20px;
+    font-weight: normal;
+}
+.logo-s a span {
     font-size: 13px;
     padding-right: 13px;
 }
@@ -141,6 +144,9 @@ a {
     font-size: 16px;
     color: #000;
 }
+nav ul {
+    padding-top: 100px;
+}
 nav li {
     list-style: none;
     padding-bottom: 50px;
@@ -150,13 +156,10 @@ nav.open {
     opacity: 1;
     pointer-events: all;
 }
-nav ul {
-    padding-top: 100px;
-}
-nav .nav-logo {
+.nav-logo {
+    padding-bottom: 80px;
     font-size: 33px;
     font-weight: normal;
-    padding-bottom: 80px;
 }
 .nav-logo span {
     font-size: 21px;
@@ -165,14 +168,14 @@ nav a:hover {
     color: #808080;
 }
 /* 伸びる横線 */
-nav a {
+nav ul a {
     position: relative;
     display: inline-block;
     padding-right: 12px; /* 文字と矢印の間の余白 */
     transition: color 0.3s ease;
 }
 /* 矢印の「線」の部分（初期は幅0で非表示） */
-nav a::before {
+nav ul a::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -182,7 +185,7 @@ nav a::before {
     transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 /* 矢印の「先端（くの字）」の部分（初期は透明で非表示） */
-nav a::after {
+nav ul a::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -200,12 +203,12 @@ nav a::after {
         background-color 0.3s ease;
 }
 /* 線を0から28pxまで伸ばす */
-nav a:hover::before {
+nav ul a:hover::before {
     width: 50px;
     background-color: #808080;
 }
 /* 先端を表示させつつ、線が伸びた分（28px）だけ右へ移動 */
-nav a:hover::after {
+nav ul a:hover::after {
     opacity: 1;
     transform: translate(50px, -50%) rotate(45deg);
     border-color: #808080;
@@ -291,6 +294,9 @@ h1 {
     text-align: center;
     padding: 50px 0;
     line-height: 0.7;
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 h1 span {
     font-size: 14px;
@@ -302,6 +308,9 @@ h1 span {
     font-weight: normal;
     text-align: center;
     padding-bottom: 50px;
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 .about-content h2 span {
     font-size: 13px;
@@ -317,6 +326,9 @@ h1 span {
     font-weight: normal;
     margin-bottom: 20px;
     border-bottom: 1px solid;
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 .about-text h3 span {
     font-size: 13px;
@@ -412,6 +424,10 @@ section {
     align-items: center;
     width: 300px;
     height: 300px;
+    
+    font-family: "Manjari", sans-serif;
+    font-weight: 700;
+    font-style: normal;
 }
 
 .works-area h2 {
@@ -422,6 +438,10 @@ section {
     font-size: 25px;
     font-weight: normal;
     padding: 100px 0 50px 0;
+    
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 .works-area h2::before,
 .works-area h2::after {
@@ -486,7 +506,7 @@ section {
 .mail-btn {
     display: flex;
     justify-content: center;
-    padding: 50px 0 120px 0;
+    padding: 50px 0 100px 0;
     margin: 0 auto;
 }
 .mail-btn a {
