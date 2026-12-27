@@ -2,16 +2,8 @@
 
 /* 共通部分
 ------------------------------- */
-
 html {
     scroll-behavior: smooth;
-}
-body { display: flex;
-    flex-flow: column; /* 要素を縦に並べる */
-    min-height: 100vh; /* bodyの高さを担保 */
-}
-main {
-    flex: 1; /* 画面の高さから他の同レイヤーの要素の高さを引いた値に */
 }
 /* フォント */
 .manjari-thin {
@@ -26,70 +18,12 @@ main {
 }
 .manjari-bold {
     font-family: "Manjari", sans-serif;
-    font-weight: 700;
+    font-weight: bold;
     font-style: normal;
 }
 
-/* ヘッダー
-------------------------------- */
-
-/*-------- backgroundイメージ -------------*/
-.back-wrap {
-    height: 100vh;
-    position: fixed; /* スクロールしても位置を固定する */
-    width: 100%; /* fixedにより幅を失ったので指定 */
-    z-index: -1;
-    transform: translateZ(0.01px);
-}
-.back-img {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    height: 100lvh;
-    /* ふわっと表示させるアニメーション設定（2秒かけて表示） */
-    opacity: 0;
-    animation: fadeInBg 2s ease-out forwards;
-}
-/* アニメーションの動き定義 */
-@keyframes fadeInBg {
-    0% {
-        opacity: 0;
-        transform: scale(
-            1.03
-        ); /* 少し拡大した状態から始める（不要なら削除可） */
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/*----------- ロゴ ---------------------*/
-.logo {
-    width: fit-content;
-    margin: 0 auto;
-    font-size: 33px;
-    font-weight: normal;
-    padding: 100px 0;
-}
-.logo span {
-    font-size: 21px;
-}
-
-.logo-s {
-    padding: 8px 0px 0 70px;
-}
-.logo-s a {
-    font-size: 20px;
-    font-weight: normal;
-}
-.logo-s a span {
-    font-size: 13px;
-    padding-right: 13px;
-}
-
-/* ----------ナビ --------------------- */
-/* ハンバーガーボタン */
+/* ナビ  */
+/* ~~~ハンバーガーボタン */
 .hamburger {
     width: 50px;
     height: 50px;
@@ -100,10 +34,17 @@ main {
     top: 5px;
     left: 10px;
     z-index: 99999;
-    background-color: rgba(255, 255, 255, 0.5);
-    border-radius: 30px;
     padding: 10px;
     border: 0;
+}
+.hamburger::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    filter: blur(3px); /* ぼかしの強さ */
+    z-index: -1; /* 文字の後ろに配置 */
 }
 .hamburger span {
     display: block;
@@ -167,14 +108,14 @@ nav.open {
 nav a:hover {
     color: #808080;
 }
-/* 伸びる横線 */
+/* ~~~伸びる横線 */
 nav ul a {
     position: relative;
     display: inline-block;
     padding-right: 12px; /* 文字と矢印の間の余白 */
     transition: color 0.3s ease;
 }
-/* 矢印の「線」の部分（初期は幅0で非表示） */
+/* ~~~矢印の「線」の部分（初期は幅0で非表示） */
 nav ul a::before {
     content: "";
     position: absolute;
@@ -184,7 +125,7 @@ nav ul a::before {
     height: 1px;
     transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
-/* 矢印の「先端（くの字）」の部分（初期は透明で非表示） */
+/* ~~~矢印の「先端（くの字）」の部分（初期は透明で非表示） */
 nav ul a::after {
     content: "";
     position: absolute;
@@ -202,67 +143,67 @@ nav ul a::after {
         opacity 0.2s ease,
         background-color 0.3s ease;
 }
-/* 線を0から28pxまで伸ばす */
+/* ~~~線を0から28pxまで伸ばす */
 nav ul a:hover::before {
     width: 50px;
     background-color: #808080;
 }
-/* 先端を表示させつつ、線が伸びた分（28px）だけ右へ移動 */
+/* ~~~先端を表示させつつ、線が伸びた分（28px）だけ右へ移動 */
 nav ul a:hover::after {
     opacity: 1;
     transform: translate(50px, -50%) rotate(45deg);
     border-color: #808080;
 }
 
-/* フッター
+/* ヘッダー
 ------------------------------- */
-footer p {
-    text-align: center;
-    padding: 10px 0;
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* 画面いっぱいの高さ */
+    display: flex;
+    align-items: center; /* コンテンツを上下中央に配置 */
+    background-color: #eee;
+    z-index: -99;
 }
 
-/* ページトップに戻るボタン */
-button {
-    color: #000;
-}
-.pagetop {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 99;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    background-color: rgba(255, 255, 255, 0.5);
-    border: 0;
-    border-radius: 50%;
-    padding: 12px 17px;
+/* 右8割の背景画像 */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80%; /* 右側8割の幅 */
+    height: 100%;
+    background-image: url("../img/top-hero.jpg");
+    background-size: cover;
+    background-position: 70% 20%;
+    z-index: -1; /* 文字の後ろに配置 */
 }
 
-.pagetop.is-show {
-    opacity: 1;
-    pointer-events: auto;
+/* ロゴ */
+.hero-content {
+    padding-left: 8%; /* 左端からの余白調整 */
+}
+.hero-content h1 {
+    font-size: clamp(3rem, 5vw, 7rem);
+    line-height: 0.5;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+.hero-content h1 span {
+    display: block;
+    font-size: clamp(2rem, 3vw, 4rem);
+    text-align: left;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-/* トップページ
-------------------------------- */
-.wrapper {
-    height: 93vh;
-}
-.top-main {
-    margin: 0 auto;
-}
+/* 流れる文字 */
 .top-text {
     display: flex;
     justify-content: center; /* 左右の中央揃え */
     flex-wrap: wrap;
     gap: 0 0.3em;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
 }
 .top-text .char {
     display: inline-block;
@@ -284,13 +225,10 @@ button {
     }
 }
 
-/* アバウト
+/* メイン -共通-
 ------------------------------- */
-
-/* アバウト、ワークス、コンタクト共通 */
-h1 {
+h2 {
     font-size: 33px;
-    font-weight: normal;
     text-align: center;
     padding: 50px 0;
     line-height: 0.7;
@@ -298,12 +236,45 @@ h1 {
     font-weight: 400;
     font-style: normal;
 }
-h1 span {
+h2 span {
     font-size: 14px;
-    font-weight: normal;
 }
 
-.about-content h2 {
+.about-area,
+.works-area,
+.contact-area {
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden; /* はみ出し防止 */
+    z-index: 1;
+}
+.about-area::before,
+.works-area::before,
+.contact-area::before {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-family: "Manjari", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+    white-space: nowrap;
+    pointer-events: none; /* クリックや選択の邪魔をしない */
+    z-index: -1;
+}
+
+/* メイン -about-
+------------------------------- */
+.about-area {
+    background-color: #f8f8f8;
+    max-width: 100%;
+}
+.about-area::before {
+    content: "ABOUT"; /* 背景に出したい文字 */
+    color: rgba(204, 204, 204, 0.5);
+    top: 10%;
+}
+.about-area h3 {
     font-size: 20px;
     font-weight: normal;
     text-align: center;
@@ -312,33 +283,33 @@ h1 span {
     font-weight: 400;
     font-style: normal;
 }
-.about-content h2 span {
+.about-area h3 span {
     font-size: 13px;
     font-weight: normal;
 }
-.about-text {
+
+.about-content {
     width: 100%;
     margin: 0 auto;
     padding: 0 30px;
 }
-.about-text h3 {
+.about-content h4 {
     font-size: 18px;
-    font-weight: normal;
     margin-bottom: 20px;
-    border-bottom: 1px solid;
+    border-bottom: 1px solid #ff7733;
     font-family: "Manjari", sans-serif;
     font-weight: 400;
     font-style: normal;
 }
-.about-text h3 span {
+.about-content h4 span {
     font-size: 13px;
     padding-left: 8px;
 }
-.about-text h3 span::before,
-.about-text h3 span::after {
+.about-content h4 span::before,
+.about-content h4 span::after {
     content: "－";
 }
-.about-text p {
+.about-content p {
     font-size: 14px;
     padding: 0 5px 30px 5px;
     line-height: 1.5;
@@ -347,34 +318,47 @@ h1 span {
     padding-bottom: 0px;
 }
 .circle {
+    position: relative;
     max-width: 360px;
-    aspect-ratio: 1 / 1; /* 可変幅でも正円を保ちやすい */
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
     margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 10px;
+    z-index: 0;
 }
+.circle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: #ff8833;
+    filter: blur(10px); /* ぼかしの強さ */
+    z-index: -1; /* 文字の後ろに配置 */
+}
+
 .circle-text {
     text-align: center;
 }
-.circle-text h3 {
+.circle-text h4 {
     display: inline-block;
     padding: 0 5px;
+    border-bottom: 1px solid #000;
 }
-.p-text img {
-    width: 250px;
+.about-text img {
+    max-width: 300px;
     padding-top: 10px;
     padding-bottom: 30px;
 }
-/* ワークス 
+
+/* メイン -works- 
 ------------------------------- */
-section {
-    width: 100%; /* 親要素（モバイルの画面幅）いっぱいに広げる */
-    max-width: 1000px; /* PCなどで広がりすぎない上限を決める */
-    margin: 0 auto; /* 中央寄せ */
+.works-area::before {
+    content: "WORKS"; /* 背景に出したい文字 */
+    color: rgba(204, 204, 204, 0.5);
+    top: 11%;
 }
 .works-box {
     position: relative;
@@ -424,49 +408,10 @@ section {
     align-items: center;
     width: 300px;
     height: 300px;
-    
+
     font-family: "Manjari", sans-serif;
     font-weight: 700;
     font-style: normal;
-}
-
-.works-area h2 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px; /* 文字と線の間隔 */
-    font-size: 25px;
-    font-weight: normal;
-    padding: 100px 0 50px 0;
-    
-    font-family: "Manjari", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-}
-.works-area h2::before,
-.works-area h2::after {
-    content: "";
-    width: 48px;
-    height: 1px;
-    background-color: #777;
-}
-.works-area h3 {
-    font-size: 18px;
-    font-weight: normal;
-    text-align: center;
-}
-.works-area h3::before {
-    content: "●";
-    margin-right: 0.5em;
-    /*font-size: 0.8em;  文字より少し小さくする場合 */
-    color: #333;
-}
-
-.works-area img {
-    display: block;
-    width: 300px;
-    margin: 0 auto;
-    padding: 30px 0;
 }
 .works-text {
     max-width: 500px;
@@ -495,47 +440,183 @@ section {
 .works-text p:nth-child(5) a:hover {
     color: #808080;
 }
+.more-btn {
+    text-align: center;
+}
+.more-btn a {
+    font-size: 20px;
+}
+.more-btn a:hover {
+    color: #808080;
+}
 
-/* コンタクト 
+/* メイン -contact- 
 ------------------------------- */
 .contact-area {
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 0 30px;
+    background-color: #ccc;
+}
+.contact-area::before {
+    content: "CONTACT"; /* 背景に出したい文字 */
+    color: rgba(223, 223, 223, 1);
+    top: 27%;
+}
+.contact-area p {
+    text-align: center;
 }
 .mail-btn {
-    display: flex;
-    justify-content: center;
     padding: 50px 0 100px 0;
-    margin: 0 auto;
 }
 .mail-btn a {
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
     padding: 20px 30px;
+    font-size: 20px;
+}
+.mail-btn a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background-color: #fff;
+    filter: blur(5px); /* ぼかしの強さ */
+    z-index: -1; /* 文字の後ろに配置 */
+}
+.mail-btn a:hover {
     background-color: #fff;
     border-radius: 30px;
-    font-size: 21px;
 }
+
+/* フッター
+------------------------------- */
+footer {
+    background-color: #ccc;
+}
+footer p {
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* トップページへ飛ぶボタン */
+.pagetop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+.pagetop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    filter: blur(3px); /* ぼかしの強さ */
+    z-index: -1; /* 文字の後ろに配置 */
+}
+.pagetop.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+.pagetop:hover {
+    transform: translateY(-5px);
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .pagetop {
+        transition: none;
+    }
+}
+
+/* ワークス
+------------------------------- */
+.logo-s {
+    padding: 8px 0px 0 70px;
+}
+.logo-s a {
+    font-size: 20px;
+    font-weight: normal;
+}
+.logo-s a span {
+    font-size: 13px;
+    padding-right: 13px;
+}
+
+
+/* .works-area h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px; /* 文字と線の間隔 
+    font-size: 25px;
+    font-weight: normal;
+    padding: 100px 0 50px 0;
+
+    font-family: "Manjari", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.works-area h2::before,
+.works-area h2::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background-color: #777;
+}
+.works-area h3 {
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+}
+.works-area h3::before {
+    content: "●";
+    margin-right: 0.5em;
+    /*font-size: 0.8em;  文字より少し小さくする場合 
+    color: #333;
+}
+
+.works-area img {
+    display: block;
+    width: 300px;
+    margin: 0 auto;
+    padding: 30px 0;
+} */
 
 /* デスクトップ版
 ------------------------------- */
 
-@media (min-width: 800px) {
+ @media (min-width: 800px) {
+    /* .hero-content h1 {
+        font-size: 80px;
+        line-height: 0.5;
+    }
+    .hero-content h1 span {
+        font-size: 50px;
+    } */
     nav {
         width: 70%;
     }
-    .about-text {
+    .about-content {
         padding: 0 90px;
     }
-    .p-text img {
-        width: 300px;
-        padding-top: 0;
-    }
+
     .works-area h2::before,
     .works-area h2::after {
         width: 150px;
-    }
-    .works-area img {
-        width: 720px;
     }
     .works-text {
         max-width: 700px;
@@ -544,35 +625,30 @@ section {
     }
 }
 @media (min-width: 1000px) {
-    .about-text {
+    .about-content {
         display: flex;
         justify-content: space-between;
         max-width: 1000px;
         gap: 50px;
         padding: 0;
     }
-    .p-text {
+    .about-text {
         width: 500px;
     }
-    .p-text img {
-        width: 80%;
+    .about-area::before {
+        top: 150px;
     }
-
+    .works-area::before {
+        top: 150px;
+    }
     .works-container {
+        width: 1000px;
         display: flex;
         justify-content: space-between;
         margin: 0 auto;
     }
-    .works-area h2::before,
-    .works-area h2::after {
-        width: 300px;
+    
+    .contact-area::before {
+        top: 30%;
     }
-    .works-area img {
-        width: 900px;
-    }
-    .works-text {
-        max-width: 860px;
-        margin: 0 auto;
-        padding: 0;
-    }
-}
+} 
