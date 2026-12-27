@@ -26,45 +26,121 @@
     </head>
 
     <body>
-        <div class="back-wrap">
-            <div
-                class="back-img"
-                style="background-image: url(img/top-hero.jpg)"
-            ></div>
-        </div>
-
-        <div class="wrapper">
-            <header>
-                <div class="logo manjari-regular">
-                    <span>AKIKO AOYAMA</span><br />
-                    PORTFOLIO
+        <header id="top">
+            <!-- ハンバーガーボタン -->
+            <button type="button" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="manjari-regular">
+                    <li class="nav-logo">
+                        <span>AKIKO AOYAMA</span><br />
+                        PORTFOLIO
+                    </li>
+                    <li><a href="#top">TOP</a></li>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#works">WORKS</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+            <!-- ロゴ -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="manjari-regular">
+                        <span>AKIKO AOYAMA</span><br />PORTFOLIO
+                    </h1>
+                    <div
+                        class="top-text manjari-regular"
+                        data-text="Designing Ideas, Creating Experiences."
+                    ></div>
                 </div>
-                <!-- ハンバーガーボタン -->
-                <button type="button" class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <nav>
-                    <ul class="manjari-regular">
-                        <li class="nav-logo">
-                            <span>AKIKO AOYAMA</span><br />
-                            PORTFOLIO
-                        </li>
-                        <li><a href="index.html">HOME</a></li>
-                        <li><a href="about.html">ABOUT</a></li>
-                        <li><a href="works.html">WORKS</a></li>
-                        <li><a href="contact.html">CONTACT</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <main class="top-main">
-                <div
-                    class="top-text manjari-regular"
-                    data-text="Designing Ideas, Creating Experiences."
-                ></div>
-            </main>
-        </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="about-area" id="about">
+                <h2>
+                    ABOUT<br />
+                    <span>私について</span>
+                </h2>
+                <h3>
+                    AKIKO AOYAMA<br />
+                    <span>青山 亜希子</span>
+                </h3>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h4>SKILL<span>できること</span></h4>
+                        <p>
+                            coding : HTML /CSS /Java Script<br />
+                            design : Illustrator /Photoshop
+                        </p>
+                        <h4>CERTIFICATION<span>認定資格</span></h4>
+                        <p>
+                            サーティファイWebクリエイター能力認定試験エキスパート<br />
+                            中能協表計算検定3級
+                        </p>
+                        <div class="circle">
+                            <div class="circle-text">
+                                <h4>MINDSET<span>大切にしていること</span></h4>
+                                <p>
+                                    丁寧さと柔軟性を大切に、ひとつひとつ誠実にやり遂げることを大切にしています
+                                    <br /><br />
+                                    相手の意図をくみ取り、目的に合わせて考え、形にすること、そして正確さや細部まで配慮した仕事を心がけて、見る人に伝わる表現を、新しい技術を学びながら追及していきたいと考えています
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <img src="img/profile.png" alt="プロフィール写真" />
+                        <h4>My Favorite<span>好きなもの（余談）</span></h4>
+                        <p>
+                            パイナップル、キウイ、白桃、芍薬、ダリア、チョコレート、生クリーム、おかき、シルバー、ネイビー、えんじ、黄赤、つつじ色、温泉、コーヒー、紅茶、YouTube、卵、チーズ、着物、神社仏閣、日ハム、パソコン、セキセイインコ、エナガ、フクロウ、テレビとうさん、キウイブラザーズ、春、etc.（思いついた順）
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="works-area" id="works">
+                <h2>
+                    WORKS<br />
+                    <span>制作したもの</span>
+                </h2>
+                <div class="works-container">
+                    <div class="works-box">
+                        <img src="img/works1.png" alt="" />
+                        <a href="#works1">
+                            <div class="box-inner">
+                                <p>
+                                    web design / coding<br />
+                                    click
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="works-box">
+                        <p>coming soon…</p>
+                    </div>
+                    <div class="works-box">
+                        <p>coming soon…</p>
+                    </div>
+                </div>
+                <div class="more-btn manjari-regular"><a href="works.html">more→</a></div>
+            </section>
+
+            <section class="contact-area" id="contact">
+                <h2>
+                    CONTACT<br />
+                    <span>お問い合わせ</span>
+                </h2>
+                <p>下記のメールアドレスまでご連絡をお願いいたします</p>
+                <p class="mail-btn manjari-regular">
+                    <a href="mailto:XXXXXXXX@gmail.com">XXXXXXXX@gmail.com</a>
+                </p>
+                <p>ご覧いただきありがとうございます</p>
+            </section>
+        </main>
 
         <footer>
             <p>
@@ -75,6 +151,8 @@
                     ></small
                 >
             </p>
+
+            <a href="#top" class="pagetop" aria-label="ページの先頭へ戻る">↑</a>
         </footer>
     </body>
 </html>
